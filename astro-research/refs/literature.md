@@ -86,7 +86,7 @@ for c in r.json().get('data', []):
 ```python
 import requests
 params = {'search': 'open cluster M67', 'per-page': 25,
-          'filter': 'publication_year:>2015', 'mailto': 'you@nao.cas.cn'}
+          'filter': 'publication_year:>2015', 'mailto': '你的邮箱'}
 d = requests.get('https://api.openalex.org/works', params=params, timeout=30).json()
 print(d['meta']['count'])
 for w in d['results']:
@@ -104,7 +104,7 @@ import requests
 # 按题名查 DOI 及卷页
 r = requests.get('https://api.crossref.org/works',
                  params={'query': 'A Gaia DR2 view of the open cluster population',
-                         'rows': 3, 'mailto': 'you@nao.cas.cn'}, timeout=30)
+                         'rows': 3, 'mailto': '你的邮箱'}, timeout=30)
 for i in r.json()['message']['items']:
     print(i['DOI'], i['title'][0], i.get('container-title'), i.get('volume'), i.get('page'))
 
