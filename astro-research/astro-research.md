@@ -1,5 +1,8 @@
 ---
 name: astro-research
+version: 0.2.0
+verified: 2026-11-30
+core: 0.2.3-alpha.2+dshm.1
 description: 天文数据处理与研究流程：用 astroquery/pyvo/STILTS 取星表与时域数据、清洗与交叉匹配、星团成员判定、等时线与消光参数推断，产出可复现的成果表、脚本与 README。适用于星团/恒星/时域数据的批处理与论文星表复现；出图交给 scifig（sciplot），读讲义交 ohos-doc-read。
 whenToUse: 用户要"处理星表/FITS/VOTable 数据""从 VizieR/SIMBAD/MAST/Gaia/HEASARC 取数""把两张表交叉匹配""挑星团成员""拟合等时线/年龄/距离/消光""算红化""用 stilts 批处理""帮我分析这批观测/光变数据"，或要复现某篇论文的星表选择与成员表。
 ---
@@ -19,6 +22,12 @@ whenToUse: 用户要"处理星表/FITS/VOTable 数据""从 VizieR/SIMBAD/MAST/Ga
 口诀：**处理数据 + 产出成果表 → 本 skill；把数据画成投稿图 → scifig。**
 
 看图流程：**STILTS `plot2d`/`plothist` 快查（10 秒，看数据形状）→ Python 分析 → sciplot 交付图**。快查不追求好看、不当交付物；正式图必须过 sciplot 合规检查（详见 `refs/stilts.md` §8）。
+
+## 0.5 前置检查
+
+- 在 DSHM 上：先调用 `openeuler_status` 工具，有 `fusion-guest` 节点才继续；无节点先启动融合开发引擎。
+- 在普通 Linux/macOS：确认 `python3 -c "import astropy"` 与 `command -v stilts` 都成功；否则先按 §1 安装。
+- 宿主只负责 sciplot 出图与共享目录读写；取数、STILTS、光变、等时线都在分析环境执行。
 
 ## 1. 环境要求（实测于 Linux / Python 3.11）
 
