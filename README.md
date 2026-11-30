@@ -14,7 +14,7 @@ astroquery/pyvo, lightkurve and MIST isochrones; both sides share a project dire
 
 ## 这是什么
 
-- 面向**星团/恒星研究**的端到端流程，基于 `astropy` / `astroquery` / `pyvo` / **STILTS** / `lightkurve` / `sciplot`；
+- 面向**星团/恒星研究**的端到端流程，基于 `astropy` / `astroquery` / `pyvo` / **STILTS** / `lightkurve` / **`sciplot`（DSHM `scifig` skill 的绘图库）**；
 - 每步都有可直接复制的代码或命令，以及“为什么这样做”的依据；
 - 记录常见坑（DBSCAN 参数、周期图半周期、等时线文件格式、VizieR 镜像等），避免重复试错。
 
@@ -58,7 +58,7 @@ examples/
 - Python 3.10+（推荐 3.11）
 - 包：`astropy`、`astroquery`、`pyvo`、`pandas`、`scikit-learn`、`emcee`、`corner`、`dustmaps`、`sep`、`healpy`、`arxiv`、`lightkurve`、`photutils`
 - **STILTS**：下载 jar 与 JDK 21，把 `stilts` 命令放进 PATH
-- 可选：`sciplot`（出版级出图；本仓库示例图未包含）
+- 可选：`sciplot`（**DSHM `scifig` skill 的绘图库**，出版级出图；仓库不含该库）
 
 ## 安装
 
@@ -76,6 +76,9 @@ STILTS：
 # 需要 JDK 21；把 stilts 脚本与 jar 放到同一目录并加入 PATH
 ```
 
+> 出图说明：本仓库的示例图由 **DSHM（DeepSeek Harness）的 `scifig` skill** 调用其绘图库 `sciplot` 生成
+> （`sciplot` 是独立工具，不随本仓库分发）。若改用 matplotlib 重新实现，数据与图内容一致。
+
 ## 快速开始（M44）
 
 ```bash
@@ -83,7 +86,7 @@ cd examples/m44
 python scripts/01_query.py      # VizieR 取数（CG2020/2MASS/Gaia）
 sh scripts/02_match.sh          # STILTS tmatch2 + tcopy
 python scripts/02_analysis.py   # 成员判定 + King + CMD 数据
-python scripts/03_figs.py       # 出图（若安装 sciplot）
+python scripts/03_figs.py       # 出图（sciplot，DSHM scifig skill 的绘图库）
 python scripts/04_tess.py       # TESS 光变（lightkurve）
 python scripts/05_tess_figs.py  # 光变/折叠/周期图
 ```
